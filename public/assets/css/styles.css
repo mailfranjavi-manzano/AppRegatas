@@ -1,0 +1,165 @@
+/* ==========================================================
+   AppRegatas — Estilos personalizados
+   Bootstrap 5.3 base
+   ========================================================== */
+
+/* ---- Variables ---- */
+:root {
+  --ar-primary:    #0d6efd;
+  --ar-success:    #198754;
+  --ar-warning:    #ffc107;
+  --ar-font-mono:  'Courier New', Courier, monospace;
+}
+
+/* ---- Layout general ---- */
+body {
+  font-size: 0.9rem;
+}
+
+main.container-fluid {
+  max-width: 1400px;
+}
+
+/* ---- Tablas compactas ---- */
+.table-sm td,
+.table-sm th {
+  padding: 0.35rem 0.5rem;
+}
+
+.font-monospace {
+  font-family: var(--ar-font-mono);
+  letter-spacing: 0.03em;
+}
+
+/* ---- Sidebar superadmin ---- */
+.sidebar .nav-link {
+  border-radius: 6px;
+  padding: 0.5rem 1rem;
+  margin-bottom: 2px;
+  font-size: 0.9rem;
+}
+.sidebar .nav-link:hover {
+  background: rgba(255,255,255,0.1);
+}
+
+/* ---- Manga captura — mobile-first ---- */
+@media (max-width: 768px) {
+  /* Ocultar columnas no esenciales en pantalla pequeña */
+  .table .d-md-none-auto {
+    display: none !important;
+  }
+
+  /* Inputs de hora más grandes para dedos */
+  input[type="datetime-local"],
+  select.estado-select {
+    font-size: 1rem;
+    padding: 0.5rem;
+  }
+
+  .btn-guardar {
+    min-width: 48px;
+    min-height: 44px;
+  }
+
+  /* Tabla de mangas: scroll horizontal */
+  #tablaResultados {
+    min-width: 600px;
+  }
+}
+
+/* ---- Badges de estado resultado ---- */
+.badge-ok     { background-color: #198754; }
+.badge-dnc    { background-color: #6c757d; }
+.badge-dnf    { background-color: #fd7e14; color: #000; }
+.badge-ocs    { background-color: #dc3545; }
+.badge-dsq    { background-color: #dc3545; }
+.badge-dns    { background-color: #6c757d; }
+.badge-raf    { background-color: #212529; }
+
+/* ---- Cards de mangas ---- */
+.card-manga {
+  cursor: pointer;
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+.card-manga:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+/* ---- Clasificación final: podio ---- */
+tr.podio-1 td:first-child::before { content: "🥇 "; }
+tr.podio-2 td:first-child::before { content: "🥈 "; }
+tr.podio-3 td:first-child::before { content: "🥉 "; }
+
+/* ---- Descarte: tachado ---- */
+.text-descartado {
+  text-decoration: line-through;
+  opacity: 0.6;
+}
+
+/* ---- Spinner de carga ---- */
+.loading-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(255,255,255,0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  display: none;
+}
+
+/* ---- Print styles ---- */
+@media print {
+  .no-print { display: none !important; }
+
+  .print-header { display: block !important; }
+
+  body {
+    font-size: 11pt;
+    color: #000;
+  }
+
+  .navbar, footer, .btn, .alert, nav {
+    display: none !important;
+  }
+
+  .card {
+    border: 1px solid #ccc !important;
+    box-shadow: none !important;
+  }
+
+  .table {
+    font-size: 10pt;
+  }
+
+  .badge {
+    border: 1px solid #333;
+    color: #000 !important;
+    background: transparent !important;
+    padding: 1px 4px;
+  }
+
+  .table-warning {
+    background-color: #fff9e6 !important;
+  }
+
+  h3, h4, h5 {
+    color: #000 !important;
+  }
+
+  a { text-decoration: none; color: #000; }
+
+  @page {
+    margin: 1.5cm;
+    size: A4;
+  }
+}
+
+/* ---- Print header (solo visible al imprimir) ---- */
+.print-header {
+  display: none;
+}
+@media print {
+  .print-header { display: block; }
+}

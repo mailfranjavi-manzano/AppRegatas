@@ -1,0 +1,81 @@
+# =================================================================
+# AppRegatas — Configuración de referencia para Nginx
+# Ajustar server_name, root y paths según tu entorno.
+# =================================================================
+
+server {
+    listen 80;
+    listen [::]:80;
+    server_name tudominio.com www.tudominio.com;
+
+    # Redirigir HTTP → HTTPS
+    return 301 https://$host$request_uri;
+}
+
+server {
+    listen 443 ssl http2;
+    listen [::]:443 ssl http2;
+    server_name tudominio.com www.tudominio.com;
+
+    # Certificados SSL (Let's Encrypt / Certbot)
+    ssl_certificate     /etc/letsencrypt/live/tudominio.com/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/tudominio.com/privkey.pem;
+    ssl_protocols       TLSv1.2 TLSv1.3;
+    ssl_ciphers         HIGH:!aNULL:!MD5;
+
+    # Document root = public/
+    root  /var/www/appregatas/public;
+    index index.php;
+
+    # Logs
+    access_log /var/log/nginx/appregatas_access.log;
+    error_log  /var/log/nginx/appregatas_error.log;
+
+    # Seguridad: no exponer ficheros ocultos
+    location ~ /\. {
+        deny all;
+    }
+
+    # Impedir acceso a composer.json, .env, etc.
+    location ~* ^/(composer\.(json|lock)|\.env|sql/) {
+        deny all;
+        return 404;
+    }
+
+    # Front controller: todas las rutas a index.php
+    location / {
+        try_files $uri $uri/ /index.php?$query_string;
+    }
+
+    # PHP-FPM
+    location ~ \.php$ {
+        include        fastcgi_params;
+        fastcgi_pass   unix:/run/php/php8.2-fpm.sock;  # ajustar si usa TCP: 127.0.0.1:9000
+        fastcgi_index  index.php;
+        fastcgi_param  SCRIPT_FILENAME $document_root$fastcgi_script_name;
+
+        # Ajustes de rendimiento
+        fastcgi_buffer_size        128k;
+        fastcgi_buffers            4 256k;
+        fastcgi_busy_buffers_size  256k;
+    }
+
+    # Caché de assets estáticos
+    location ~* \.(css|js|png|jpg|jpeg|gif|ico|webp|svg|woff2?)$ {
+        expires 30d;
+        add_header Cache-Control "public, immutable";
+        access_log off;
+    }
+
+    # Máximo tamaño de upload (debe coincidir con php.ini)
+    client_max_body_size 10M;
+}
+
+# =================================================================
+# Configuración PHP-FPM recomendada (/etc/php/8.2/fpm/php.ini)
+# =================================================================
+# upload_max_filesize = 10M
+# post_max_size = 10M
+# memory_limit = 256M
+# max_execution_time = 60
+# date.timezone = Europe/Madrid

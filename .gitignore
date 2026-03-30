@@ -1,0 +1,6 @@
+.env
+vendor/
+storage/clubs/*/
+# composer.lock  # keep in repo for reproducibility
+*.log
+.DS_Store
